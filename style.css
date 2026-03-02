@@ -1,0 +1,233 @@
+/* ===== Custom Fonts ===== */
+
+@font-face {
+    font-family: "CookieFont";
+    src: url("fonts/Cookie-Regular.ttf");
+}
+
+@font-face {
+    font-family: "PatrickFont";
+    src: url("fonts/PatrickHand-Regular.ttf");
+}
+
+/* ===== Reset ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Perspective for Flip Transition ===== */
+
+html {
+    perspective: 1200px;
+}
+
+/* ===== Body + Flip Transition ===== */
+
+body {
+    min-height: 100vh;
+    background-image: url("bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+
+    opacity: 0;
+    transform: rotateY(-15deg) scale(0.98);
+    transform-origin: left center;
+    animation: pageIn 0.7s ease forwards;
+}
+
+@keyframes pageIn {
+    to {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+    }
+}
+
+.flip-out {
+    animation: pageOut 0.6s ease forwards;
+}
+
+@keyframes pageOut {
+    to {
+        opacity: 0;
+        transform: rotateY(25deg) scale(0.98);
+    }
+}
+
+/* ===== Main Layout ===== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 80px 20px 120px 20px;
+    text-align: center;
+    position: relative;
+}
+
+/* ===== Text Section ===== */
+
+.text-section {
+    position: relative;
+}
+
+/* Soft glow behind title */
+.text-section::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+/* ===== Title Reveal ===== */
+
+.title-wrapper {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: revealUp 4s ease forwards;
+}
+
+.subtitle-wrapper {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: revealUp 3s ease forwards 3.2s;
+}
+
+@keyframes revealUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Title Floating (separate from reveal) ===== */
+
+h1 {
+    font-family: "CookieFont";
+    font-size: clamp(48px, 13vw, 68px);
+    color: #5a3e36;
+    letter-spacing: 1px;
+    line-height: 0.175;
+    text-shadow: 0 6px 20px rgba(0,0,0,0.15);
+
+    animation: floatMain 6s ease-in-out infinite 3s;
+    will-change: transform;
+}
+
+h1 span {
+    display: block;
+}
+
+h2 {
+    font-family: "PatrickFont";
+    font-size: clamp(22px, 6vw, 32px);
+    color: #6e4c43;
+    opacity: 0.95;
+    margin-top: -15px;
+
+    animation: floatSub 7s ease-in-out infinite 3s;
+    will-change: transform;
+}
+
+@keyframes floatMain {
+    0% { transform: translate3d(0,0,0); }
+    50% { transform: translate3d(0,-7px,0); }
+    100% { transform: translate3d(0,0,0); }
+}
+
+@keyframes floatSub {
+    0% { transform: translate3d(0,0,0); }
+    50% { transform: translate3d(0,-6px,0); }
+    100% { transform: translate3d(0,0,0); }
+}
+
+/* ===== Polaroid ===== */
+
+.polaroid {
+    width: 108%;
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+
+    opacity: 0;
+    animation: fadeIn 2s ease-out forwards 2.5s;
+}
+
+.polaroid img {
+    width: 99%;
+    max-width: 590px;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.polaroid img:hover {
+    transform: scale(1.03);
+}
+
+/* ===== Next Button ===== */
+
+.next-section {
+    position: absolute;
+    bottom: 70px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.next-btn {
+    font-family: "PatrickFont";
+    font-size: clamp(18px, 5vw, 24px);
+    text-decoration: none;
+    color: #5a3e36;
+
+    padding: 16px 45px;
+    border-radius: 50px;
+
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.4);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.22),
+        0 6px 15px rgba(0, 0, 0, 0.12);
+
+    animation: buttonFloat 4s ease-in-out infinite;
+}
+
+@keyframes buttonFloat {
+    0% { transform: translate3d(0,0,0); }
+    50% { transform: translate3d(0,-8px,0); }
+    100% { transform: translate3d(0,0,0); }
+}
+
+/* ===== Fade In ===== */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.name-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0px;
+}
+
+.heart-icon {
+    width: 73px;   /* adjust if needed */
+    height: auto;
+    display: inline-block;
+}
